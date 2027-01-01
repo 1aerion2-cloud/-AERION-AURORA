@@ -1,48 +1,36 @@
-# ChartFox integration proposal
+# ChartFox integration status and review
 
-**AERION AURORA · 30 September 2026**
-
-Status: proposal for review. Access approval and working integration are not claimed.
+**AERION AURORA · Updated 1 January 2027**  
+Status: ChartFox approved AERION's developer API application on 2 October 2026. A development Charts workflow exists in the reviewed build. Live authenticated behavior, coverage, permitted display method and distribution conditions require verification.
 
 ## Product and purpose
 
-AERION AURORA is a flight simulation operations companion developed by Dereck Aubrey G. Rolle. It uses a locally running service and a browser dashboard to connect simulated dispatch, aircraft monitoring, turnaround awareness and flight review. Initial development focuses on Microsoft Flight Simulator and the ATR 72-600, with regional operations in the Bahamas and Caribbean.
+AERION AURORA is a locally running flight-simulation operations companion developed by Dereck Aubrey G. Rolle. Chart access would connect a user-selected departure, destination or alternate airport to airport, ground, departure, arrival and approach briefing material in the workspace.
 
-The proposed ChartFox feature would help a user brief the departure, destination and alternate airports associated with a simulated flight. Chart availability and use would remain subject to ChartFox and publisher permissions.
+The September 2026 proposal preceded the API application approval. Use remains subject to [ChartFox API terms](https://chartfox.org/legal/api-terms) and publisher permissions. December review identified a Charts workflow with airport search, result pages and document selection, but did not exercise a live ChartFox session. Application approval is not an endorsement or confirmation of a production integration.
 
-## Requested experience
+## Intended user experience
 
-1. Import a SimBrief plan or select an airport manually.
-2. Open Charts for that airport.
-3. Complete the authorization required by ChartFox.
-4. Browse available airport, ground, departure, arrival and approach charts.
-5. Open a selected chart using an approved viewer or link.
+1. Import a SimBrief plan or choose an airport manually.
+2. Open Charts and complete the provider's approved authorization if necessary.
+3. Browse available chart categories and open a selected chart through an authorized viewing or linking method.
+4. Identify missing coverage, expired authorization and failed requests clearly; changing airports must not leave a prior plate visible as if current.
 
-Chart discovery and viewing would be initiated by the user. No bulk collection, chart mirror or chart redistribution is proposed. Missing coverage would be shown explicitly.
+All retrieval is tied to user actions. No bulk chart collection, mirror or redistribution is proposed. Coverage depends on the airport and publisher.
 
-## Architecture to agree before implementation
+## Authentication and permissions to agree
 
-The prototype dashboard runs at `http://127.0.0.1:8765`. This is a local application address, not the public product page and not a registered callback URI.
+The local prototype dashboard runs at `http://127.0.0.1:8765`. This is not a public product URL or registered OAuth callback. Public product overview: https://github.com/1aerion2-cloud/-AERION-AURORA .
 
-The public overview is https://github.com/1aerion2-cloud/-AERION-AURORA .
+- Confirm the approved application configuration in the developer portal before distribution.
+- Which authentication flow, redirect format and scopes are supported?
+- What permissions cover airport chart discovery and viewing?
+- Is embedded viewing permitted or should the application link externally?
+- What request, caching, retention, publisher and attribution requirements apply?
+- Are test access and public/commercial distribution subject to separate approval?
 
-We request guidance on the supported authentication flow for a locally installed application, permitted callback arrangement, scopes, chart display method, request limits, caching and attribution. No endpoint names, scopes or redirect path are assumed in this proposal. Any secret that must remain confidential must not be shipped inside a distributed application.
+No provider endpoints, scopes, confidential secrets or commercial terms are assumed. Before broader release, verify the sanctioned live workflow, permissions and data handling, including expired authorization and unavailable coverage.
 
-## Questions for review
+A structured airport/runway database, radio frequencies, ILS/course and wind calculations are separate research topics. ChartFox is not assumed to supply them or permit extraction from charts.
 
-- Is this application eligible, and may its public GitHub overview serve as its product URL?
-- Which authorization flow and redirect URI format should it use?
-- Which permissions cover airport chart discovery and viewing?
-- Is an embedded viewer permitted, or should the application open ChartFox externally?
-- What publisher, attribution, retention, caching and request-limit conditions apply?
-- Are test access and later public or commercial distribution subject to separate approval?
-
-Commercial terms and future distribution arrangements are not asserted here and must be confirmed by the project owner when applying.
-
-## Boundaries
-
-This feature is for flight simulation only. It is not intended for real-world navigation or operational dispatch. A structured navigation database, radio frequencies, navaids and runway wind calculations are separate features; this proposal does not assume ChartFox provides these through its API.
-
-ChartFox, chart publishers and other third parties retain their respective rights. AERION does not claim partnership or endorsement.
-
-Project owner: Dereck Aubrey G. Rolle. Public project questions: https://github.com/1aerion2-cloud/-AERION-AURORA/issues . Private application contact details will be supplied through the application channel.
+Simulation only. All providers and chart publishers retain their respective rights. See [data handling](DATA_HANDLING.md).

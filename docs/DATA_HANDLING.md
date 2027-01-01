@@ -1,22 +1,29 @@
-# Proposed data handling for the ChartFox feature
+# Data handling and security
 
-Updated 30 September 2026. **Design proposal, not a verified description of implemented software or a final privacy policy.**
+Updated 1 January 2027. Development design and review notes, **not a final privacy policy or an independent security audit**.
 
-The ChartFox integration has not been represented as implemented. Its final data flows depend on the approved authentication and API design.
+## Local workspace and export
 
-## Intended handling
+The prototype uses a locally hosted browser workspace. It consumes simulator state, may import a user-selected flight plan, and stores workspace and flight-review records locally. Actual retention and storage locations must be verified for the distributed build. Do not assume all connected provider requests stay on the machine.
 
-- Request only the permissions necessary for the user-selected chart workflow.
-- Keep provider sign-in within the provider-approved authorization flow; do not collect provider passwords in AERION.
-- Send only the information necessary for approved authorization, airport selection and chart retrieval.
-- Keep access credentials out of the public repository, exported flight reports, diagnostic logs and OBS views.
+- Keep active flight, selected Fleet record and editable Dispatch plan distinct.
+- Make timestamps, data freshness, units and unknown fields explicit.
+- Before sharing diagnostic archives, review flight IDs, registration, usernames, paths, logs, screenshots, connection metadata, tokens and personal identifiers; share only necessary sanitized evidence.
+- Keep credentials, license keys, session material and private configuration out of repositories, exported reports and OBS browser sources.
+- Separate public overview and authorized reproducible test summaries from private source, logs and research. Do not upload proprietary manuals, paid charts, datasets without redistribution rights or third-party aircraft artwork.
+
+## Provider access (including ChartFox)
+
+ChartFox approved the developer API application on 2 October 2026. API use remains subject to the provider's [terms](https://chartfox.org/legal/api-terms). Application approval does not independently verify the live implementation.
+
+- Request only the permissions needed for the user-selected workflow.
+- Use the provider-approved sign-in; do not collect provider passwords in AERION.
 - Do not distribute confidential client secrets in desktop code or browser assets.
-- Store tokens using an appropriate protected mechanism once the supported client model is confirmed.
-- Offer disconnect and local credential removal; follow provider guidance for revocation.
-- Avoid chart caching until its permitted scope and retention have been confirmed.
+- Use only an agreed redirect and authorization flow; the local workspace address is not a registered callback.
+- Verify appropriate protected token storage, disconnect and credential removal and revocation.
+- Follow applicable attribution, requests, permitted viewing and caching restrictions. Avoid bulk downloading or mirroring.
+- Show authorization expiry, unavailable data and stale data explicitly.
 
-## Before release
+Before broader release, document actual collected fields, storage and retention, third-party recipients, opt-out/deletion, privacy contact and security review. Verify the resulting notice against actual implementation. No production integration approval or legal compliance claim is made here.
 
-Document the actual data collected, storage locations, retention, third-party recipients, deletion process and a working privacy contact. Verify the implementation against that notice before publishing it as a privacy policy. This proposal must not be submitted as a final privacy policy if ChartFox requires one.
-
-Public questions may be raised through repository issues. Do not include personal account information or tokens in public issues.
+For ChartFox review, see [integration proposal](CHARTFOX_INTEGRATION.md).
