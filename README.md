@@ -1,114 +1,76 @@
 # AERION AURORA
+
 ### Flight Simulation Operations Intelligence
 **Operate Like an Airline.**
 
-AERION AURORA is an independently developed flight simulation companion that brings dispatch preparation, live aircraft monitoring, turnaround awareness, and flight review into one operations workspace.
+AERION is an independently developed airline operations companion for flight simulation. It brings dispatch preparation, load control, live aircraft and systems monitoring, turnaround awareness, mapping, broadcast overlays and post-flight review into a single local operations workspace.
 
-The project focuses on regional airline simulation, beginning with Microsoft Flight Simulator and the ATR 72-600, with a particular interest in operations across the Bahamas and wider Caribbean.
+The goal is to simulate the **entire airline operation, not just the cockpit**, with less switching between disconnected tools. Development begins with regional airline operations in Microsoft Flight Simulator 2020, particularly the ATR family in the Bahamas and Caribbean.
 
-**Development status:** Active prototype and iterative simulator flight testing.  
-**ChartFox status:** Proposed integration; access and implementation are subject to ChartFox review and approval.  
-**Intended use:** Flight simulation only. Not for real-world navigation, dispatch, or aircraft operation.
+> **Development status:** 0.14.8 DEV2 — internal simulator validation (ATR Twin Refresh, 31 December 2026). Not a public beta or released application.
+>
+> **Simulation only.** Never use AERION for real-world navigation, dispatch, weight and balance, maintenance or aircraft operation.
 
----
+## The operations workspace
 
-## The product
-
-AERION is designed to connect the planning and operational stages of a simulated flight. A local service communicates with the simulator, while the user works through a browser-based dashboard on their own computer.
-
-The development workflow covers:
-
-| Area | Purpose |
+| Module | Purpose |
 | --- | --- |
-| Dispatch | Bring flight-plan context and operational preparation into one workspace, including SimBrief import. |
-| Live flight monitoring | Display simulator telemetry and track progress through ground and airborne flight phases. |
-| Aircraft systems and digital twin | Present aircraft state visually, including doors, lighting, electrical power, and propeller-related indications where supported. |
-| Turnaround awareness | Follow boarding and ground-service progress, with GSX and FS2Crew awareness under development and testing. |
-| Map and streaming overlay | Show flight progress and provide an OBS-oriented view. |
-| Flight review | Use recorded events and telemetry to identify issues and refine the next test build. |
+| Dashboard & Flight | Live flight context, operational phase, state and milestones |
+| Dispatch | SimBrief import, manual review, draft/release and amendment history |
+| Load & Cargo | Aircraft-specific simulator payload distribution, mass, CG and comparison with live values |
+| Systems & Digital Twin | ATR variant recognition, doors, lights, gear, power, engines, props and hotel-mode indications |
+| Fleet | Airframe records and registration-linked operational history |
+| Maintenance | Software and simulated-aircraft observations, work notes and follow-up |
+| Map & runway context | Live tracking, route progress and advisory runway context |
+| Charts | User-driven airport chart discovery and viewing workflow; API application approved, live validation pending |
+| Turnaround | Boarding and ground-service awareness, including GSX-related workflows |
+| Overlay Studio | Browser-based OBS presentation separate from the main workspace |
+| Recorder & review | Telemetry, flight events, continuity and regression evidence |
+| Settings & Support | Connection state, discovery, rescan and diagnostic collection |
 
-Feature availability and reliability vary by development build, aircraft, and connected add-ons. This repository is the public product overview; it does not currently distribute the simulator application.
+ChartFox approved AERION's developer API application on 2 October 2026. Live authenticated access, coverage, permitted display and broader distribution still require verification against provider terms.
 
-## Why ChartFox fits
+These are development capabilities. Reliability depends on the build, aircraft, installed add-on and signal availability; not all have passed live acceptance. Automatic dispatch voice/PA is a future feature.
 
-Chart access would help users move from a flight plan to the relevant airport and procedure briefing within the same workflow.
+## Aircraft and compatibility
 
-The proposed integration would let a user select the departure, destination, or alternate airport and access available charts through a ChartFox-approved method.
+- **ATR 72-600 (AT76):** primary flight-test platform.
+- **ATR 42-600 (AT46):** development profile, aircraft identification, shorter side-view twin and load-control reference; live cross-variant validation remains required.
+- **Boeing 737 NG:** research and data intake only. Not a supported or tested aircraft family yet.
+- Other aircraft are not claimed as supported merely because basic simulator telemetry is available.
 
-Requested chart categories, where available, include:
+A local service receives simulator data through bridge adapters and serves a browser workspace on the user's computer. The development address is `http://127.0.0.1:8765` (loopback only; not a public product URL or OAuth callback).
 
-- Airport and ground-movement charts.
-- Standard Instrument Departures (SIDs).
-- Standard Terminal Arrival Routes (STARs).
-- Instrument approach charts, including ILS and RNAV procedures.
-- Other relevant airport briefing material made available through the service.
+## Recent development
 
-Coverage would depend on the airport, publisher, and ChartFox availability. AERION would clearly indicate unavailable charts and would not promise complete Bahamas, Caribbean, or worldwide coverage.
+The 0.14.8 DEV2 line extends earlier flight-test work with a dedicated Load & Cargo workflow, explicit aircraft-family recognition, improved ATR artwork and lighting treatment, and clearer separation of the flight callsign from the twin. The December engineering review also established a more disciplined test and software-serviceability framework.
 
-## Proposed user workflow
+Offline checks for the reviewed Twin Refresh archive recorded **311 Python tests, 12 load-control checks and 17 twin assertions passing**. This is not proof of live simulator, external integration or OBS reliability. The next milestone is repeatable ground and flight validation on both ATR variants, especially load configuration, taxi readiness, phase transitions and continuity.
 
-1. Import a SimBrief flight plan or select an airport in AERION.
-2. Open the airport's Charts section.
-3. Complete any authentication required by ChartFox using its approved authorization flow.
-4. Browse the available chart categories.
-5. Open the selected chart using the viewing or linking method authorized by ChartFox.
-
-This is the intended workflow, not a claim that ChartFox functionality is already implemented.
-
-## Integration approach for review
-
-AERION seeks guidance and permission for a limited, user-driven integration:
-
-- Use documented, authorized interfaces and request only the access needed for chart discovery and viewing.
-- Preserve required ChartFox and chart-publisher attribution.
-- Follow applicable limits on requests, caching, display, and redistribution.
-- Keep chart requests tied to user actions; avoid bulk collection or mirroring.
-- Keep credentials and tokens out of public repositories, browser URLs, shared logs, and OBS overlays.
-- Provide clear disconnected, unavailable, and authorization-expired states.
-
-AERION's current development dashboard runs locally at `http://127.0.0.1:8765`. This is a local application address, **not a public product URL or a registered OAuth callback**.
-
-The authentication model, permitted redirect URI, token storage, required scopes, and viewing method must be agreed before implementation. Any client secret required to remain confidential must not be embedded in a distributed desktop application.
-
-## Questions for the ChartFox team
-
-1. Is this local-service and browser-dashboard application eligible for integration access?
-2. Which authentication flow and redirect arrangement should a locally installed application use?
-3. What permissions are available for airport chart discovery and viewing?
-4. Is in-application viewing permitted, or should charts open in ChartFox?
-5. What attribution, caching, request-limit, and publisher restrictions apply?
-6. Are there additional review requirements before a broader release?
-
-A runway wind calculator, radio frequencies, navaids, and a structured navigation database are separate development topics. This proposal does not assume ChartFox supplies those data or grants permission to extract them from charts.
-
-## Project ownership and contact
-
-**Project creator:** Dereck Aubrey G. Rolle  
-**GitHub account:** [1aerion2-cloud](https://github.com/1aerion2-cloud)  
-**Project questions:** [Open a repository issue](https://github.com/1aerion2-cloud/-AERION-AURORA/issues)
-
-Please keep credentials, access tokens, and private account information out of public issues.
-
-AERION AURORA is an independent project. References to ChartFox, Microsoft Flight Simulator, SimBrief, GSX, FS2Crew, and other third-party products describe intended or development workflows and do not imply partnership, endorsement, or integration approval.
-
----
-
-**Product overview and integration proposal · Updated 30 September 2026**
-
-
-## Further information
-
-- [ChartFox integration proposal](docs/CHARTFOX_INTEGRATION.md)
 - [Development status and roadmap](docs/STATUS_AND_ROADMAP.md)
-- [Proposed data handling](docs/DATA_HANDLING.md)
+- [Version and milestone history](CHANGELOG.md)
+- [Architecture and module overview](docs/ARCHITECTURE.md)
+- [Engineering findings and acceptance plan](docs/VALIDATION.md)
+- [AERION equipment and software serviceability framework](docs/SERVICEABILITY.md)
+- [Aircraft data and research boundaries](docs/AIRCRAFT_DATA.md)
+- [ChartFox integration and permissions](docs/CHARTFOX_INTEGRATION.md)
+- [Data handling and security](docs/DATA_HANDLING.md)
 
+## Demonstrations
 
-
-## Flight Tests & Demonstrations
-
-The following streams document flight-simulation testing during AERION AURORA’s development:
+Earlier development flight-test recordings:
 
 - [Flight-test stream 1](https://www.youtube.com/watch?v=Y26e11WAUqU)
 - [Flight-test stream 2](https://www.youtube.com/watch?v=S85aNV5ZgLw)
 
-These recordings show development builds. Features, appearance and reliability may change as testing continues. They do not represent a finished release or an approved ChartFox integration.
+These recordings document development, not a finished or approved release.
+
+## Project ownership and contact
+
+**Project creator:** Dereck Aubrey G. Rolle  
+**GitHub:** [1aerion2-cloud](https://github.com/1aerion2-cloud)  
+**Feedback:** [Open a repository issue](https://github.com/1aerion2-cloud/-AERION-AURORA/issues) with the build, aircraft and reproducible observation. Do not post personal records, raw logs or credentials.
+
+This public repository is the product and development overview; it does not distribute application source, binaries or third-party technical publications. No open-source license or redistribution permission is implied. AERION is independent; references to Microsoft Flight Simulator, FSUIPC, SimBrief, ChartFox, GSX, FS2Crew, OBS and aircraft manufacturers do not imply endorsement, partnership or approval.
+
+*Updated 1 January 2027.*
